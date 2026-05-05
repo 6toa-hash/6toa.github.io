@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IA Nexus | Inteligencia Artificial del Futuro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #eef2f8 100%);
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Animaciones globales */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 0px rgba(0, 180, 255, 0); }
+            50% { text-shadow: 0 0 12px rgba(0, 180, 255, 0.5); }
+            100% { text-shadow: 0 0 0px rgba(0, 180, 255, 0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header moderno */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 4px;
+        }
+
+        /* Hero section */
+        .hero {
+            padding: 5rem 0 4rem;
+            text-align: center;
+            animation: fadeUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #0f172a, #1e3a8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            background: linear-gradient(120deg, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #334155;
+            max-width: 700px;
+            margin: 1.5rem auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #0f172a;
+            color: white;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1e293b;
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline {
+            border: 1.5px solid #3b82f6;
+            color: #1e40af;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+            transform: scale(1.02);
+        }
+
+        /* Tarjetas */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 2.5rem 0 1rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 36px;
+            padding: 1.8rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.35s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: white;
+            box-shadow: 0 35px 40px -20px rgba(0, 100, 200, 0.2);
+            border-color: #ccf0ff;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: #475569;
+        }
+
+        /* Chat IA demo */
+        .demo-ia {
+            background: linear-gradient(130deg, #0b1120 0%, #111827 100%);
+            border-radius: 48px;
+            margin: 4rem 0;
+            padding: 3rem 2rem;
+            color: white;
+            box-shadow: 0 25px 40px -20px rgba(0, 0, 0, 0.4);
+        }
+
+        .demo-ia h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .chat-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 2rem;
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .chat-messages {
+            background: #0f172a;
+            border-radius: 28px;
+            padding: 1.2rem;
+            height: 270px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 16px;
+            border-radius: 26px;
+            font-size: 0.95rem;
+            animation: fadeUp 0.2s;
+        }
+
+        .bot {
+            background: #1e293b;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            color: #e2e8f0;
+        }
+
+        .user {
+            background: #3b82f6;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            color: white;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: 40px;
+            border: none;
+            background: #1e293b;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .chat-input-area input::placeholder {
+            color: #94a3b8;
+        }
+
+        .chat-input-area button {
+            background: #3b82f6;
+            border: none;
+            border-radius: 40px;
+            padding: 0 24px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .chat-input-area button:hover {
+            background: #2563eb;
+            transform: scale(0.97);
+        }
+
+        /* Estadísticas dinámicas */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            margin: 3rem 0;
+            padding: 2rem;
+            border-radius: 60px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #2563eb, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 4rem;
+            color: #475569;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                margin-top: 0.8rem;
+            }
+            .container {
+                padding: 0 1.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <span>🧠</span> IA Nexus
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Tendencias</a></li>
+                <li><a href="#">IA Generativa</a></li>
+                <li><a href="#">Futuro</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <h1>Inteligencia Artificial <span class="highlight">a tu alcance</span></h1>
+        <p>Descubre las ideas más vanguardistas: desde agentes autónomos hasta IA generativa multimodal. El futuro se crea hoy con código y propósito.</p>
+        <div class="btn-group">
+            <a href="#" class="btn btn-primary">✨ Explorar tendencias</a>
+            <a href="#" class="btn btn-outline">📡 Demo interactiva ↓</a>
+        </div>
+    </section>
+
+    <!-- Tarjetas de ideas modernas IA -->
+    <div>
+        <h2 class="section-title">🚀 Ideas que están moldeando el mañana</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <h3>Agentes Autónomos</h3>
+                <p>Modelos capaces de razonar, planificar y ejecutar tareas complejas sin supervisión constante. Multi-agentes colaborando en tiempo real.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🎨</div>
+                <h3>IA Generativa 3D</h3>
+                <p>Generación de mundos, objetos y avatares desde texto o imagen. Revolución en videojuegos, metaverso y diseño industrial.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧬</div>
+                <h3>IA en Bioinformática</h3>
+                <p>Predicción de estructuras proteicas, diseño de fármacos y medicina personalizada. Algoritmos que salvan vidas.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌍</div>
+                <h3>IA Sostenible</h3>
+                <p>Modelos eficientes energéticamente, optimización de redes eléctricas y monitoreo climático con deep learning.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🗣️</div>
+                <h3>IA Emocional</h3>
+                <p>Sistemas que entienden emociones humanas a través de voz y texto, mejorando la interacción humano-máquina.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Edge AI</h3>
+                <p>Inteligencia ejecutándose en dispositivos móviles y IoT, sin depender de la nube, con latencia casi nula.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección demostrativa de IA con JS (Chatbot simulado) -->
+    <div class="demo-ia" id="demoIA">
+        <h2>🧪 Asistente IA experimental</h2>
+        <p style="text-align: center; margin-bottom: 1.5rem; opacity: 0.8;">Pregunta sobre ideas modernas de inteligencia artificial</p>
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">👋 ¡Hola! Soy Nexus IA. Pregúntame sobre agentes autónomos, IA generativa, o cualquier tendencia actual.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Escribe tu pregunta..." autocomplete="off">
+                <button id="sendBtn">Enviar</button>
+            </div>
+        </div>
+        <p style="font-size: 0.8rem; text-align: center; margin-top: 1rem; opacity: 0.6;">Demo conceptual — respuestas generadas con lógica moderna</p>
+    </div>
+
+    <!-- Contador dinámico estilo métrica IA -->
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-number" id="modelsCount">+0</div>
+            <p>modelos de IA lanzados en 2025</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="adoptionRate">0%</div>
+            <p>adopción empresarial anual</p>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="genTokens">0B</div>
+            <p>parámetros en SOTA multimodal</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p>🧠 IA Nexus — Inspirado en el desarrollo de inteligencia artificial ética y de vanguardia. Código abierto y visión futurista.</p>
+        <p style="margin-top: 0.8rem;">© 2025 | Prototipo interactivo con HTML, CSS y JavaScript</p>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        // ------------------- CHAT IA SIMULADO CON IDEAS MODERNAS -------------------
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // Base de respuestas inteligentes (ideas modernas sobre IA)
+        function getAIReply(question) {
+            const q = question.toLowerCase().trim();
+            // Respuestas contextuales creativas
+            if (q.includes('agente') || q.includes('autónomo') || q.includes('autonomo')) {
+                return "🔮 Los agentes autónomos usan modelos como GPT-4o o Claude 3 con planificación por cadena de pensamiento. Pueden ejecutar acciones en entornos reales, gestionar APIs y colaborar en equipos multiagente. Un ejemplo reciente son los ‘Agents’ de frameworks como AutoGen o LangGraph.";
+            } else if (q.includes('generativa') || q.includes('generativo') || q.includes('imagen') || q.includes('texto a')) {
+                return "🎨 La IA generativa multimodal actual permite crear imágenes, vídeos, audio y 3D desde prompts textuales. Herramientas como Sora (video), Midjourney V7 y Stable Diffusion 3 integran control composicional y consistencia temporal. ¡La creatividad aumentada ya es real!";
+            } else if (q.includes('futuro') || q.includes('tendencia') || q.includes('2026')) {
+                return "⏩ Las tendencias señalan IA con razonamiento profundo, modelos híbridos (simbólicos+conexionistas), agentes que aprenden en tiempo real y computación neuromórfica. Además, la IA explicable (XAI) será crucial para regular entornos críticos.";
+            } else if (q.includes('ética') || q.includes('seguridad') || q.includes('riesgo')) {
+                return "⚖️ La IA ética busca alineación, privacidad diferencial, mitigación de sesgos y marcos de supervisión humana. Iniciativas como la Ley de IA de la UE y modelos de código abierto transparentes son el camino hacia una IA confiable.";
+            } else if (q.includes('edge') || q.includes('iot') || q.includes('dispositivo')) {
+                return "📱 Edge AI permite ejecutar redes neuronales eficientes (TinyML, modelos cuantizados) en smartphones y microcontroladores. Google Pixel 9 y Apple Neural Engine integran asistentes locales sin nube. ¡Latencia milisegundos y privacidad total!";
+            } else if (q.includes('salud') || q.includes('biología') || q.includes('proteína')) {
+                return "🧬 AlphaFold 3 y ESMFold han revolucionado la biología estructural. Ahora la IA diseña proteínas terapéuticas a medida y predice interacciones moleculares, acelerando la medicina personalizada y tratamientos contra el cáncer.";
+            } else {
+                return "✨ ¡Buena pregunta! La IA avanza hacia sistemas multimodales, generación de video y agentes con memoria a largo plazo. ¿Te gustaría que profundice en algún tema como IA generativa, agentes, edge computing o sostenibilidad?";
+            }
+        }
+
+        function addMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message', sender === 'bot' ? 'bot' : 'user');
+            msgDiv.textContent = text;
+            chatMessages.appendChild(msgDiv);
+            // Auto-scroll al final
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendUserMessage() {
+            const question = userInput.value.trim();
+            if (question === "") return;
+            addMessage(question, 'user');
+            userInput.value = '';
+            // Mostrar "escribiendo..." feedback
+            const typingDiv = document.createElement('div');
+            typingDiv.classList.add('message', 'bot');
+            typingDiv.textContent = '🤔 Pensando...';
+            typingDiv.id = 'typingIndicator';
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Simular latencia de IA
+            setTimeout(() => {
+                const indicator = document.getElementById('typingIndicator');
+                if (indicator) indicator.remove();
+                const answer = getAIReply(question);
+                addMessage(answer, 'bot');
+            }, 400);
+        }
+
+        sendBtn.addEventListener('click', sendUserMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendUserMessage();
+        });
+
+        // ------------------- ESTADÍSTICAS DINÁMICAS CON ANIMACIÓN -------------------
+        const modelsSpan = document.getElementById('modelsCount');
+        const adoptionSpan = document.getElementById('adoptionRate');
+        const genTokensSpan = document.getElementById('genTokens');
+        
+        // Datos actualizados a ideas modernas (2025 / 2026 proyecciones)
+        const finalModels = 187;   // +187 modelos fundacionales lanzados año 2025
+        const finalAdoption = 68;   // 68% de empresas usando IA generativa
+        const finalTokens = 1450;    // 1.45 billones de parámetros (modelo hipotético SOTA)
+        
+        let currentModels = 0;
+        let currentAdoption = 0;
+        let currentTokens = 0;
+        
+        function animateNumber(element, start, end, suffix = '', isFloat = false) {
+            let duration = 1500;
+            let stepTime = Math.abs(Math.floor(duration / (end - start))) || 15;
+            let current = start;
+            const increment = end > start ? 1 : -1;
+            let timer = setInterval(() => {
+                current += increment;
+                if (isFloat) {
+                    element.innerText = current.toFixed(1) + suffix;
+                } else {
+                    element.innerText = Math.floor(current) + suffix;
+                }
+                if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+                    if (isFloat) element.innerText = end.toFixed(1) + suffix;
+                    else element.innerText = end + suffix;
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+        
+        // Observador para iniciar animaciones cuando la sección stats sea visible
+        const statsSection = document.querySelector('.stats');
+        let animated = false;
+        
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return rect.top <= (window.innerHeight - 100) && rect.bottom >= 80;
+        }
+        
+        function startStatsAnimation() {
+            if (animated) return;
+            if (isElementInViewport(statsSection)) {
+                animated = true;
+                animateNumber(modelsSpan, 0, finalModels, '+');
+                animateNumber(adoptionSpan, 0, finalAdoption, '%');
+                animateNumber(genTokensSpan, 0, finalTokens, 'B');
+            }
+        }
+        
+        window.addEventListener('scroll', startStatsAnimation);
+        window.addEventListener('load', () => {
+            // pequeña demora para que la página cargue bien
+            setTimeout(startStatsAnimation, 200);
+        });
+        startStatsAnimation(); // Comprobar carga inicial
+
+        // Animación sutil con el hover de las cards y efecto de clic (consola)
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('h3')?.innerText || 'tema';
+                addMessage(`📌 Has explorado: ${title}. ¡La IA está revolucionando este campo!`, 'bot');
+                // También mostramos en el chat un mensaje contextual (sin romper la experiencia)
+                if (chatMessages) {
+                    const infoMsg = document.createElement('div');
+                    infoMsg.classList.add('message', 'bot');
+                    infoMsg.textContent = `✨ Sobre "${title}": la innovación crece exponencialmente. ¿Quieres saber más? escríbeme en el chat.`;
+                    chatMessages.appendChild(infoMsg);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+            });
+        });
+        
+        // Pequeño efecto en botones del hero
+        const demoLink = document.querySelector('.btn-outline');
+        if(demoLink) {
+            demoLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('demoIA').scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => {
+                    addMessage("🌟 ¡Bienvenido a la IA del futuro! Pregúntame sobre agentes autónomos, IA generativa o tendencias.", 'bot');
+                }, 300);
+            });
+        }
+    })();
+</script>
+</body>
+</html>
